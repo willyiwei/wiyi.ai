@@ -1,5 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { existsSync } from 'node:fs';
+
+// Interest tile photos are produced by scripts/treat-interests.mjs.
+// If a treated image is present we layer it in; otherwise the tile keeps its
+// CSS gradient background. Nothing breaks when photos are absent.
+const hasInterestImage = (name: string) => existsSync(new URL(`../../public/interests/${name}.jpg`, import.meta.url));
+const interestImg = {
+  running: hasInterestImage('running'),
+  guitar: hasInterestImage('guitar'),
+  travel: hasInterestImage('travel'),
+};
 ---
 
 <Layout>
@@ -146,7 +157,7 @@ import Layout from '../layouts/Layout.astro';
             margin: 0;
           "
         >
-          CISSP | PMP | AWS Solution Architect | ScrumMaster
+          18 years building and securing software at scale. I lead teams that ship AI systems — and keep them trustworthy.
         </p>
 
         <!-- Location badge -->
@@ -217,7 +228,7 @@ import Layout from '../layouts/Layout.astro';
           >
             Endlessly curious.<br />
             <span style="color: #D4A017; font-style: italic;">Selectively rigorous.</span><br />
-            Always securing.
+            Relentlessly secure.
           </h2>
 
           <div class="rule-gold reveal reveal-d1" style="width: 3rem; margin-bottom: 2rem;"></div>
@@ -225,20 +236,20 @@ import Layout from '../layouts/Layout.astro';
           <!-- Stats row -->
           <div class="reveal reveal-d2 grid grid-cols-3 gap-6 mb-12">
             {[
-              { value: '18+', label: 'Years in Tech' },
-              { value: '11+', label: 'Years Leadership' },
-              { value: 'Orchestrator', label: 'Leadership Style' },
-            ].map(({ value, label }) => (
+              { value: '18+', label: 'Years in Tech', size: '2.9rem' },
+              { value: '11+', label: 'Years Leadership', size: '2.9rem' },
+              { value: 'Servant Leader', label: 'Leadership Style', size: '1.5rem' },
+            ].map(({ value, label, size }) => (
               <div>
                 <div
-                  style="
+                  style={`
                     font-family: 'Cormorant Garamond', serif;
-                    font-size: 2.2rem;
+                    font-size: ${size};
                     font-weight: 300;
                     color: #D4A017;
-                    line-height: 1;
+                    line-height: 2.9rem;
                     margin-bottom: 0.35rem;
-                  "
+                  `}
                 >
                   {value}
                 </div>
@@ -254,17 +265,47 @@ import Layout from '../layouts/Layout.astro';
             Security & Software Engineering Leader · AI Platform Security
           </h3>
           <p>
-            18 years in software, 11 of them at WatchGuard holding security validation and release sign-off for 10+ production security products across firewall, proxy, identity, endpoint, and Wi-Fi.
+            18 years in software, 11 of them at WatchGuard, holding security validation and release
+            sign-off for 10+ production security products across firewall, proxy, identity, endpoint,
+            and Wi-Fi.
+          </p>
 
-            My route into security ran through the release gate rather than the network operations center. I built the adversarial validation infrastructure that made security sign-off defensible: 3,000+ test scripts scaling automated coverage from 10% to 90% against injection, authentication bypass, and protocol-level fuzzing, with org-wide red-team methodology adopted as the standard across security product engineering.
+          <!-- Pull quote -->
+          <blockquote style="
+            margin: 0.5rem 0;
+            padding: 0.25rem 0 0.25rem 1.25rem;
+            border-left: 2px solid #D4A017;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.35rem;
+            line-height: 1.45;
+            color: #E7DED1;
+          ">
+            My route into security ran through the release gate, not the network operations center.
+          </blockquote>
 
-            At Cisco I lead 9 engineers (7 FTEs and 2 contractors) building AI systems for 12M+ production devices. The current work is platform security for agentic AI: trust boundaries and least-privilege access for autonomous agents, model and output validation for AI-driven recommendations, and data integrity controls across distributed AI pipelines. One production rollout cut incident resolution time by 81%.
+          <p>
+            I built the adversarial validation infrastructure that made security sign-off defensible:
+            3,000+ test scripts scaling automated coverage from 10% to 90% against injection,
+            authentication bypass, and protocol-level fuzzing — with org-wide red-team methodology
+            adopted as the standard across security product engineering.
+          </p>
 
-            The through-line is software lifecycle depth applied to security: knowing where vulnerabilities hide in the development cycle, and building controls developers can actually ship with.
+          <p>
+            At Cisco I lead 9 engineers building AI systems for 12M+ production devices. The current
+            work is platform security for agentic AI: trust boundaries and least-privilege access for
+            autonomous agents, model and output validation for AI-driven recommendations, and data
+            integrity controls across distributed AI pipelines. One production rollout cut incident
+            resolution time by 81%.
+          </p>
 
-            I am targeting Director of Platform Security and Head of Security Engineering roles where security architecture is the primary mission.
-
-            I write about AI security at Outwire (outwire.ai), where I publish practical guidance for teams shipping AI applications and take on advisory work with those teams.
+          <p>
+            The through-line is software lifecycle depth applied to security: knowing where
+            vulnerabilities hide in the development cycle, and building controls developers can
+            actually ship with. I'm targeting Director of Platform Security and Head of Security
+            Engineering roles where security architecture is the primary mission — and I write about
+            AI security at Outwire (outwire.ai), where I publish practical guidance for teams
+            shipping AI applications.
           </p>
           <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 400; color: #E7DED1; line-height: 1.2; margin: 0 0 0.5rem;">
             Beyond the Architecture
@@ -455,17 +496,31 @@ import Layout from '../layouts/Layout.astro';
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {[
           {
-            name: 'Context Infrastructure',
-            tag: 'AI · Productivity',
-            desc: 'A personal AI workspace system — rules, memory, skills, and agent orchestration patterns that turn Claude into a persistent, context-rich second brain.',
-            status: 'Active',
+            name: 'Antares Vulnerability Triage Pipeline',
+            tag: 'AI Security · DevSecOps',
+            desc: 'A proof-of-concept AI-powered vulnerability triage pipeline integrating Cisco AnTAres into CI/CD. Applies governance policy to route findings, emits SARIF 2.1.0, and serves a review dashboard. A working artifact for how AI security tooling lands in a real pipeline.',
+            status: 'PoC',
+            statusColor: '#b8a894',
+          },
+          {
+            name: 'Hands-On AI Security Lab',
+            tag: 'AI Security · Portfolio',
+            desc: 'A vulnerable enterprise RAG application built to be attacked, defended, and documented across eight OWASP LLM scenarios — prompt injection, RAG poisoning, excessive agency, and more. Produces a client-grade assessment report and a repeatable methodology.',
+            status: 'Building',
             statusColor: '#9C6B30',
           },
           {
-            name: 'AI-RRM',
-            tag: 'ML · Networking',
-            desc: 'AI-powered Radio Resource Management system for Cisco wireless networks. Applies reinforcement learning to optimize spectrum allocation and reduce interference at scale.',
-            status: 'Production',
+            name: 'Misrule',
+            tag: 'AI Security · Product',
+            desc: 'An adversarial AI security playground by Outwire.ai. Learners attack realistic, intentionally vulnerable AI applications, inspect the trace, apply a defense, and retest — turning prompt-injection theory into a hands-on loop.',
+            status: 'In Design',
+            statusColor: '#b8a894',
+          },
+          {
+            name: 'Outwire',
+            tag: 'AI Security · Content',
+            desc: 'My AI security platform and publication — outwire.ai, a weekly automated security digest, and a Substack for teams shipping AI. Where I turn hands-on AI security work into practical, public-facing guidance.',
+            status: 'Publishing',
             statusColor: '#9C6B30',
           },
           {
@@ -476,26 +531,11 @@ import Layout from '../layouts/Layout.astro';
             statusColor: '#b8a894',
           },
           {
-            name: 'AI Dev Workflows',
-            tag: 'AI · Engineering',
-            desc: 'A collection of agentic development workflows integrating Claude Code, parallel subagents, and structured memory into the software engineering process.',
-            status: 'Active',
+            name: 'AI-RRM',
+            tag: 'ML · Networking',
+            desc: 'AI-powered Radio Resource Management for Cisco wireless networks. Reinforcement learning over a distributed data pipeline (Airflow, Spark, Kafka on AWS) to optimize spectrum allocation — serving 600K+ devices across 7,700+ customers with a zero-incident global rollout.',
+            status: 'Production',
             statusColor: '#9C6B30',
-          },
-          {
-            name: 'Astrophoto Pipeline',
-            tag: 'Python · Imaging',
-            desc: 'Automated image stacking, calibration, and post-processing pipeline for deep-sky astrophotography. Built to handle raw sensor data from long-exposure sessions.',
-            status: 'In Progress',
-            statusColor: '#b8a894',
-          },
-          {
-            name: 'Open to Build',
-            tag: 'Side Projects',
-            desc: 'Actively looking for interesting side projects and business opportunities — especially at the intersection of AI tooling, productivity, and knowledge management.',
-            status: 'Exploring',
-            statusColor: '#9C6B30',
-            isOpen: true,
           },
         ].map(({ name, tag, desc, status, statusColor, isOpen }, i) => (
           <div
@@ -573,46 +613,63 @@ import Layout from '../layouts/Layout.astro';
         <div style="flex: 1; height: 1px; background: rgba(250,250,250,0.1);"></div>
       </div>
 
-      <!-- Interest tiles — CSS gradient backgrounds, no external images needed -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" style="grid-auto-rows: 190px;">
+      <!-- Interest tiles — Running + Guitar portrait 4:5, Travel full-width panorama -->
+      <div class="flex flex-col gap-4 max-w-2xl mx-auto">
 
-        <!-- Running -->
-        <div class="reveal reveal-d1 interest-tile" style="height: 190px;
-          background:
-            radial-gradient(ellipse at 50% 0%, rgba(156, 107, 48, 0.15) 0%, transparent 60%),
-            linear-gradient(145deg, #252525 0%, #2a2a2a 100%);"
-        >
-          <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,26,26,0.75) 0%, transparent 100%);"></div>
-          <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 1.25rem 1.5rem; z-index: 10;">
-            <div class="section-label mb-1" style="color: #D4A017;">Running</div>
-            <p style="font-size: 0.78rem; color: #b8a894; margin: 0;">Half marathon finisher. Always training further.</p>
+        <!-- Top row: Running + Guitar -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+          <!-- Running -->
+          <div class="reveal reveal-d1 interest-tile" style="aspect-ratio: 4 / 5;
+            background:
+              radial-gradient(ellipse at 50% 0%, rgba(156, 107, 48, 0.15) 0%, transparent 60%),
+              linear-gradient(145deg, #252525 0%, #2a2a2a 100%);"
+          >
+            {interestImg.running && (
+              <img src="/interests/running.jpg" srcset="/interests/running.jpg 1x, /interests/running@2x.jpg 2x" alt="" loading="lazy" decoding="async"
+                style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;" />
+            )}
+            <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,26,26,0.75) 0%, transparent 100%);"></div>
+            <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem 1.6rem; z-index: 10;">
+              <div class="section-label mb-1" style="color: #D4A017; font-size: 0.95rem; letter-spacing: 0.16em;">Running</div>
+              <p style="font-size: 0.95rem; color: #cdbfa9; line-height: 1.6; margin: 0;">Half marathon finisher. Always training further.</p>
+            </div>
           </div>
+
+          <!-- Guitar -->
+          <div class="reveal reveal-d2 interest-tile" style="aspect-ratio: 4 / 5;
+            background:
+              radial-gradient(ellipse at 50% 100%, rgba(156, 107, 48, 0.18) 0%, transparent 55%),
+              linear-gradient(160deg, #252525 0%, #2a2a2a 100%);"
+          >
+            {interestImg.guitar && (
+              <img src="/interests/guitar.jpg" srcset="/interests/guitar.jpg 1x, /interests/guitar@2x.jpg 2x" alt="" loading="lazy" decoding="async"
+                style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;" />
+            )}
+            <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,26,26,0.75) 0%, transparent 100%);"></div>
+            <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem 1.6rem; z-index: 10;">
+              <div class="section-label mb-1" style="color: #D4A017; font-size: 0.95rem; letter-spacing: 0.16em;">Guitar</div>
+              <p style="font-size: 0.95rem; color: #cdbfa9; line-height: 1.6; margin: 0;">Acoustic and electric. Finding rhythm in the noise.</p>
+            </div>
+          </div>
+
         </div>
 
-        <!-- Guitar -->
-        <div class="reveal reveal-d2 interest-tile" style="height: 190px;
-          background:
-            radial-gradient(ellipse at 50% 100%, rgba(156, 107, 48, 0.18) 0%, transparent 55%),
-            linear-gradient(160deg, #252525 0%, #2a2a2a 100%);"
-        >
-          <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,26,26,0.75) 0%, transparent 100%);"></div>
-          <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 1.25rem 1.5rem; z-index: 10;">
-            <div class="section-label mb-1" style="color: #D4A017;">Guitar</div>
-            <p style="font-size: 0.78rem; color: #b8a894; margin: 0;">Acoustic and electric. Finding rhythm in the noise.</p>
-          </div>
-        </div>
-
-        <!-- Travel - spans full row -->
-        <div class="reveal reveal-d3 interest-tile md:col-span-3" style="height: 190px;
+        <!-- Travel — full-width panorama banner (wider on desktop, taller band on mobile) -->
+        <div class="reveal reveal-d3 interest-tile aspect-[16/9] md:aspect-[4/1]" style="
           background:
             radial-gradient(ellipse at 20% 50%, rgba(156, 107, 48, 0.12) 0%, transparent 50%),
             radial-gradient(ellipse at 80% 60%, rgba(231, 222, 209, 0.08) 0%, transparent 50%),
             linear-gradient(90deg, #252525 0%, #2a2a2a 100%);"
         >
+          {interestImg.travel && (
+            <img src="/interests/travel.jpg" srcset="/interests/travel.jpg 1x, /interests/travel@2x.jpg 2x" alt="" loading="lazy" decoding="async"
+              style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;" />
+          )}
           <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,26,26,0.75) 0%, transparent 100%);"></div>
-          <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 1.25rem 1.5rem; z-index: 10;">
-            <div class="section-label mb-1" style="color: #D4A017;">Travel</div>
-            <p style="font-size: 0.78rem; color: #b8a894; margin: 0;">Exploring the world with family — and documenting every moment along the way.</p>
+          <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem 1.6rem; z-index: 10;">
+            <div class="section-label mb-1" style="color: #D4A017; font-size: 0.95rem; letter-spacing: 0.16em;">Travel</div>
+            <p style="font-size: 0.95rem; color: #cdbfa9; line-height: 1.6; margin: 0;">Exploring the world with family — and documenting every moment along the way.</p>
           </div>
         </div>
 
@@ -659,8 +716,9 @@ import Layout from '../layouts/Layout.astro';
       </h2>
 
       <p class="reveal reveal-d1 mx-auto mb-12" style="color: #b8a894; font-size: 1rem; max-width: 38rem; line-height: 1.8;">
-        I'm currently exploring senior engineering leadership roles in Security Engineering and AI Security opportunities,
-        and ambitious side projects. If you're building something that matters, or in the need to secure anything, let's talk. The inbox is open at hello@outwire.ai.
+        I'm exploring senior engineering leadership roles in Security Engineering and AI Security,
+        alongside ambitious side projects. If you're building something that matters — or need to secure something — let's talk.
+        The inbox is open at hello@outwire.ai.
       </p>
 
       <!-- Open to row -->
@@ -717,8 +775,8 @@ import Layout from '../layouts/Layout.astro';
               text-decoration: none;
               transition: color 0.2s ease;
             "
-            onmouseover="this.style.color='#9C6B30'"
-            onmouseout="this.style.color='#b8a894'"
+            onmouseover="this.style.color='#D4A017'"
+            onmouseout="this.style.color='#b0b0b0'"
           >
             {label}
           </a>

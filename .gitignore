@@ -47,3 +47,6 @@ stop-dev.sh
 
 # Color scheme file
 COLORS.md
+
+# Personal source photos for interest tiles (do not commit)
+src/assets/interests/raw/
